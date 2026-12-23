@@ -21,7 +21,7 @@ button,select{cursor:pointer}button[aria-pressed=true],#play{background:var(--hi
 .card b{display:block;line-height:1.35;font-weight:600}.card span{color:var(--dim);font-size:13px}.card span i{font-style:normal;color:var(--hi);font-weight:600}
 .card label{padding:12px 14px;display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--dim);cursor:pointer}
 .card input{min-height:0;width:20px;height:20px;accent-color:var(--hi);margin:0}
-footer{color:var(--dim);font-size:13px;margin-top:40px;max-width:75ch}
+footer{color:var(--dim);font-size:14px;margin-top:40px;max-width:75ch}footer ul{margin:6px 0 12px;padding-left:20px}footer li{margin:4px 0}footer b{font-weight:600;color:var(--ink)}
 /* song */
 #song{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);height:100vh;height:100dvh}
 .stage{padding:16px 22px;overflow:auto;display:flex;flex-direction:column;gap:12px}
@@ -54,7 +54,14 @@ dialog{border:0;border-radius:18px;padding:22px;width:min(640px,94vw);color:var(
 <div class="bar"><input id="q" type="search" placeholder="搜尋歌名或專輯" aria-label="搜尋歌名或專輯"><button id="todo" aria-pressed="false">只看沒練熟的</button></div>
 <div class="bar" style="margin-top:12px;align-items:center"><button id="pdfb">匯入應援筆記 PDF，標整句注音</button><input type="file" id="pdff" accept="application/pdf,.pdf" hidden><span id="pdfm" role="status" style="color:var(--dim);font-size:14px;flex:1 1 260px">選一次檔案，跟唱的整句會自動填好。檔案只在這台裝置上讀取，不會上傳。</span></div>
 <div id="groups"></div><p id="none" hidden style="margin-top:24px">沒有符合的歌，換個關鍵字試試。</p>
-<footer>應援位置與秒數整理自 <a href="https://iu-chant.vercel.app/?cat=chant" target="_blank" rel="noopener">IU 應援</a>、Taiwan UAENA 李知恩 IU 守護團的〈應援教學 中字空耳〉筆記，以及 <a href="https://www.dcard.tw/f/iuaena/p/254920445" target="_blank" rel="noopener">Dcard 首爾場應援整理</a>；後來補上的歌，秒數另外參考 <a href="https://lrclib.net" target="_blank" rel="noopener">LRCLIB</a> 的時間碼。注音是用程式依韓文連音規則轉換的近似音，沒有母語者校對，請跟著影片一起聽。這裡只收應援的部分，不含完整歌詞。</footer>
+<footer><h2>參考資料</h2><ul>
+<li><b>應援位置與秒數</b>：<a href="https://iu-chant.vercel.app/?cat=chant" target="_blank" rel="noopener">IU 應援（iu-chant.vercel.app）</a></li>
+<li><b>跟唱段落與補充應援</b>：〈IU 應援教學 中字空耳〉，Taiwan UaNa 이지금 IU守護團製作</li>
+<li><b>練習順序與部分應援說明</b>：<a href="https://www.dcard.tw/f/iuaena/p/254920445" target="_blank" rel="noopener">Dcard IUAENA 板〈IU統整應援（首爾場歌單）〉</a></li>
+<li><b>Celebrity、eight 等 6 首的秒數</b>：<a href="https://lrclib.net" target="_blank" rel="noopener">LRCLIB</a> 的歌詞時間碼</li>
+<li><b>내 손을 잡아 的秒數</b>：對照 <a href="https://www.youtube.com/watch?v=kbFoj4aHqBw" target="_blank" rel="noopener">Disaur 的中韓字幕影片</a></li>
+<li><b>影片</b>：由 YouTube 嵌入，版權屬於原上傳者</li></ul>
+<p>注音是用程式依韓文連音規則轉換的近似音，中文意思為自行翻譯，都沒有母語者校對，請跟著影片一起聽。這是粉絲自製的練習頁，歌曲與歌詞的權利屬於原作者，這裡只收應援的部分，不含完整歌詞。</p></footer>
 <div class="bar" style="margin-top:20px"><button id="exp">備份我貼的歌詞</button><button id="imp">匯入備份</button><input type="file" id="impf" accept=".json" hidden></div><p id="expm" role="status" style="color:var(--dim);font-size:14px;margin-top:8px"></p>
 </main>
 <main id="song" hidden>
