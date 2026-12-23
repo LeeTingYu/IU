@@ -1,0 +1,25 @@
+window.zz=ms=>new Promise(r=>setTimeout(r,ms));window.CO=window.CO||{};window.STAT={};window.FR={};window.C2='M1AeV4Qw2yY';
+const T_=f=>{const u=new Uint8Array(1<<18);for(let i=0;i<u.length;i++)u[i]=f(((i>>12)&63)*4+2,((i>>6)&63)*4+2,(i&63)*4+2)?1:0;return u};
+window.MK={PP:T_((r,g,b)=>r>105&&r<172&&g>75&&g<138&&b>215),Y:T_((r,g,b)=>r>228&&g>228&&b>100&&b<195),W:T_((r,g,b)=>r>205&&g>205&&b>205)};
+window.med=a=>{a=[...a].sort((x,y)=>x-y);return a[a.length>>1]};
+const db=()=>new Promise((r,j)=>{const q=indexedDB.open('__cal',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>r(q.result);q.onerror=j});
+window.put=async(k,v)=>{const d=await db();await new Promise(r=>{const t=d.transaction('k','readwrite');t.objectStore('k').put(v,k);t.oncomplete=r});d.close()};
+window.getAll=async()=>{const d=await db();const s=d.transaction('k').objectStore('k');const K=await new Promise(r=>{const q=s.getAllKeys();q.onsuccess=()=>r(q.result)});for(const k of K)CO[k]=await new Promise(r=>{const q=d.transaction('k').objectStore('k').get(k);q.onsuccess=()=>r(q.result)});d.close();return K};
+let G=document.getElementById('__g');if(!G){G=document.createElement('div');G.id='__g';G.style='position:fixed;inset:0;z-index:100000;background:#fff;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;align-content:start;overflow:hidden';document.body.append(G)}window.G=G;document.querySelector('video')?.pause();
+window.mkf=(id,v,t=0)=>{const d=document.createElement('div');d.style='position:relative;height:290px;overflow:hidden';const f=document.createElement('iframe');f.width=1100;f.height=800;f.allow='autoplay';f.style='border:0;transform:scale(.36);transform-origin:0 0';f.src=`/watch?v=${v}&t=${t}s`;d.append(f);G.append(d);FR[id]=f};
+// bands: [[y0,y1],...]
+window.rec3=async(k,mk,bands,a,b,rate=2)=>{const D=()=>FR[k].contentDocument,x=()=>D()?.querySelector('video.html5-main-video'),A=()=>D().getElementById('movie_player')?.classList.contains('ad-showing');
+ const skip=async()=>{while(A()){const v=x();if(v.paused)v.play().catch(()=>{});D().querySelector('.ytp-skip-ad-button,.ytp-ad-skip-button-modern')?.click();await zz(500)}};
+ STAT[k]='wait';while(!x()||!(x().duration>70)||A()){if(x()&&A())await skip();await zz(500)}
+ // the page around the video costs more than the video itself
+ const st=D().createElement('style');st.textContent='#secondary,#below,#masthead-container,#comments,#related{display:none!important}';D().head.append(st);
+ const v=x(),N=320,h=16,n=bands.length,c=new OffscreenCanvas(N,n*h),g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingEnabled=false;const m=MK[mk],R=CO[k]={t:[],b:bands.map(()=>[])};b=Math.min(b,v.duration-.4);v.muted=true;v.currentTime=a;let end=0,back=0,tries=0,lt=-1;STAT[k]='rec';
+ const f=(_,md)=>{const t=md.mediaTime;try{if(!A()&&v.duration>70&&t>=a-1&&t<=b+3){const L=R.t.length?R.t.at(-1):a;
+  if(t-L>.3&&tries<200&&R.t.length){if(performance.now()-back>1300){back=performance.now();tries=L==lt?tries+1:0;lt=L;v.currentTime=Math.max(0,L-.6)}}
+  else if(!R.t.length||t>L){const vw=v.videoWidth,vh=v.videoHeight;bands.forEach(([y0,y1],q)=>g.drawImage(v,0,vh*y0,vw,vh*(y1-y0),0,q*h,N,h));const p=new Uint32Array(g.getImageData(0,0,N,n*h).data.buffer);R.t.push(+t.toFixed(3));let o=0;for(let q=0;q<n;q++){const col=new Uint8Array(N);for(let j=0;j<h;j++)for(let i=0;i<N;i++){const z=p[o++];col[i]+=m[((z&252)<<10)|((z>>4)&4032)|((z>>18)&63)]}R.b[q].push(col)}if(t>=b)end=1}}}catch(e){STAT[k]=String(e)}if(!end)v.requestVideoFrameCallback(f)};v.requestVideoFrameCallback(f);
+ while(!end){if(A())await skip();if(v.duration>70){const L=R.t.length?R.t.at(-1):a;if(v.ended||Math.abs(v.currentTime-L)>8)v.currentTime=Math.max(0,L-.3);v.playbackRate=rate;if(v.paused&&!end)await v.play().catch(()=>{})}await zz(400)}v.pause();await put(k,R);STAT[k]='ok'};
+window.PLAN={shopper:['Y',[[.84,.95]],13,222],smo:['PP',[[.835,.985]],1510,1664],fri:['PP',[[.795,.93]],1265,1453],moy:['PP',[[.835,.985]],1088,1203]};
+window.VID={shopper:'FGLQ4PyhrNY',smo:C2,moy:C2,fri:C2,'through-the-night':'Ohq839nzOCk',heart:'vt2XgBF-2MU','holding-a-star':'WnrMoT-u8eg','hold-my-hand':'8SvJ074SbD0',celebrity:'L9Ra2GIBd04',eight:'MVE-QnCMLCE',boo:'su87cF90daw',marshmallow:'gunRTiA7qd4','jam-jam':'sH7VZYMqZg8','love-poem':'C5OWxaWVxK0',secret:'vufwqCfucZo','love-attack':'zD1G32LEXRU','black-out':'n3C4kTatVpg',someday:'btzjgkr9-SU'};
+window.WQ=[];window.worker=async()=>{let k;while(k=WQ.shift()){if(CO[k]?.t&&STAT[k]=='ok')continue;const P=PLAN[k];mkf(k,VID[k],Math.max(1,P[2]|0));try{await rec3(k,...P)}catch(e){STAT[k]=String(e)}FR[k].parentElement.remove();delete FR[k]}};
+window.st=()=>Object.keys(STAT).map(k=>k+' '+STAT[k]+' '+(CO[k]?.t.at(-1)|0)+'/'+(CO[k]?.t.length||0)).join(' | ');
+window.pic=(R,a,b,n=8,q=0)=>{const o=[];for(let z=0;z<=n;z++){const t=a+(b-a)*z/n,i=Math.max(0,R.t.findIndex(v=>v>=t));o.push(R.t[i].toFixed(1)+' '+[...Array(80)].map((_,c)=>{let s=0;for(let d=0;d<4;d++)s+=R.b[q][i][c*4+d];return s>16?'#':s>5?'+':'.'}).join(''))}return o.join('\n')};
